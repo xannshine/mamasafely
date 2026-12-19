@@ -188,17 +188,6 @@ footer.foot a{margin-left:0;margin-right:0}
 .b-cta{position:relative;margin-top:22px}
 .b-tag{position:absolute;z-index:2;top:-15px;right:10px;transform:rotate(3deg);background:var(--mint);border:2px solid var(--text);border-radius:30px;box-shadow:2px 2px 0 var(--text);padding:2px 12px;font-size:13px;font-weight:700;white-space:nowrap}
 
-/* Desktop: Homepage-Breite */
-@media(min-width:900px){
-main{max-width:1180px;padding-left:24px;padding-right:24px}
-.buch,.vbar{width:100%;margin-left:0;transform:none}
-.top{max-width:none}
-.b-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;text-align:left;margin-top:10px}
-.b-img{max-width:none;margin:0;width:100%}
-.b-lead{margin-left:0;max-width:460px}
-.b-cta{max-width:460px}
-.micro{text-align:left}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.row2>.card{margin:22px 0}
-.row-buy{grid-template-columns:1fr 1.2fr}
-}
+/* Desktop: weiße Kästen so breit wie Blick ins Buch */
+@media(min-width:900px){main>.card,.row2>.card{width:min(1180px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%);padding:28px 36px}}
+@media(min-width:900px){.b-know .bub{max-width:520px}.b-know .bub.r{margin-left:120px}#kaufen .btn,#kaufen .gift{max-width:560px}}
