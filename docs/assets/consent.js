@@ -1,6 +1,6 @@
 /* MamaSafely: Einwilligung für Microsoft Clarity. Clarity lädt erst nach "Akzeptieren". */
 (function () {
-  var CLARITY_ID = ""; // Projekt-ID aus Clarity eintragen, z. B. "abcd1234ef"
+  var CLARITY_ID = "zvmf860rxq"; // Projekt-ID aus Clarity eintragen, z. B. "abcd1234ef"
   if (!CLARITY_ID) return;
   var KEY = "ms-consent";
   function loadClarity() {
