@@ -62,21 +62,21 @@
 
   function root() { return location.pathname.split("/").filter(Boolean).length === 0 ? "" : "../"; }
   function banner() {
-    if (document.getElementById("cc")) return;
+    if (document.getElementById("ms-wahl")) return;
     var c = get() || {};
     var d = document.createElement("div");
-    d.id = "cc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie-Einstellungen");
+    d.id = "ms-wahl"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Datenschutz-Auswahl");
     d.innerHTML = '<p><b>Cookies? Du entscheidest 🍪</b> Notwendiges läuft immer. Mit deiner Erlaubnis nutzen wir zusätzlich:</p>' +
-      '<label class="cc-o"><input type="checkbox" id="cc-s"' + (c.s ? " checked" : "") + '> <span><b>Statistik</b>: Microsoft Clarity zeigt uns, wo die Seite hakt.</span></label>' +
-      '<label class="cc-o"><input type="checkbox" id="cc-m"' + (c.m ? " checked" : "") + '> <span><b>Marketing</b>: Meta- und TikTok-Pixel messen, ob unsere Werbung auf Instagram und TikTok ankommt.</span></label>' +
-      '<p class="cc-s">Dabei werden Cookies gesetzt und Daten an Microsoft, Meta bzw. TikTok übertragen, auch in Länder außerhalb der EU. Widerruf jederzeit über „Cookie-Einstellungen“ unten. Mehr in der <a href="' + root() + 'datenschutz/">Datenschutzerklärung</a>.</p>' +
-      '<div class="cc-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="sel">Auswahl speichern</button><button type="button" data-v="all">Alle akzeptieren</button></div>';
+      '<label class="mw-o"><input type="checkbox" id="mw-st"' + (c.s ? " checked" : "") + '> <span><b>Statistik</b>: Microsoft Clarity zeigt uns, wo die Seite hakt.</span></label>' +
+      '<label class="mw-o"><input type="checkbox" id="mw-mk"' + (c.m ? " checked" : "") + '> <span><b>Marketing</b>: Meta- und TikTok-Pixel messen, ob unsere Werbung auf Instagram und TikTok ankommt.</span></label>' +
+      '<p class="mw-s">Dabei werden Cookies gesetzt und Daten an Microsoft, Meta bzw. TikTok übertragen, auch in Länder außerhalb der EU. Widerruf jederzeit über „Cookie-Einstellungen“ unten. Mehr in der <a href="' + root() + 'datenschutz/">Datenschutzerklärung</a>.</p>' +
+      '<div class="mw-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="sel">Auswahl speichern</button><button type="button" data-v="all">Alle akzeptieren</button></div>';
     d.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-v");
       if (!v) return;
       var old = get() || {};
-      var s = v === "all" ? true : v === "no" ? false : d.querySelector("#cc-s").checked;
-      var m = v === "all" ? true : v === "no" ? false : d.querySelector("#cc-m").checked;
+      var s = v === "all" ? true : v === "no" ? false : d.querySelector("#mw-st").checked;
+      var m = v === "all" ? true : v === "no" ? false : d.querySelector("#mw-mk").checked;
       set(s, m); d.remove();
       if ((old.s && !s && window.clarity) || (old.m && !m && (window.fbq || window.ttq))) { location.reload(); return; }
       apply({ s: s, m: m });
@@ -94,7 +94,7 @@
     settingsLink();
     apply(c);
     var needM = !c || c.m === null || c.m === undefined || (c.v || 1) < V;
-    if (!c || needM) banner();
+    if (!c || needM || /[?&#]cookies/.test(location.href)) banner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
