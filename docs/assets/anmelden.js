@@ -8,7 +8,8 @@ document.querySelectorAll('form[data-gruppe]').forEach(function (f) {
       msg.hidden = false; return;
     }
     var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Einen Moment …';
-    fetch(f.action + (f.action.indexOf('?') < 0 ? '?' : '&') + 'isAjax=1', { method: 'POST', body: new FormData(f), mode: 'no-cors' })
+    var d = new FormData(f); if (d.get('VORNAME')) d.append('FIRSTNAME', d.get('VORNAME'));
+    fetch(f.action + (f.action.indexOf('?') < 0 ? '?' : '&') + 'isAjax=1', { method: 'POST', body: d, mode: 'no-cors' })
       .then(function () { location.href = '/danke/'; })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Gratis-PDF schicken ✨';
