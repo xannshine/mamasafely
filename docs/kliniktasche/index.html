@@ -27,16 +27,18 @@
 </div>
 <div class="card" id="eintragen">
 <h2>Jetzt gratis holen 💌</h2>
-<!-- MAILERLITE: action-URL und Gruppe werden eingesetzt, sobald das Formular in MailerLite steht (Kliniktasche) -->
-<form action="#MAILERLITE-ACTION" method="post" data-gruppe="Kliniktasche">
+<!-- BREVO: action-URL des Brevo-Formulars (Kliniktasche) hier einsetzen -->
+<form action="#BREVO-ACTION" method="post" data-gruppe="Kliniktasche">
 <label class="f" for="name">Vorname</label>
-<input id="name" type="text" name="fields[name]" autocomplete="given-name" placeholder="Dein Vorname">
+<input id="name" type="text" name="VORNAME" autocomplete="given-name" placeholder="Dein Vorname">
 <label class="f" for="email">E-Mail *</label>
-<input id="email" type="email" name="fields[email]" autocomplete="email" required placeholder="deine@email.de">
-<label class="consent"><input type="checkbox" required> <span>Ja, schickt mir die Checkliste Kliniktasche und ab und zu Tipps rund um Schwangerschaft &amp; Babyzeit per E-Mail. Abmelden geht jederzeit mit einem Klick. Mehr in der <a href="../datenschutz/">Datenschutzerklärung</a>.</span></label>
+<input id="email" type="email" name="EMAIL" autocomplete="email" required placeholder="deine@email.de">
+<label class="consent"><input type="checkbox" name="OPT_IN" value="1" required> <span>Ja, schickt mir die Checkliste Kliniktasche und ab und zu Tipps rund um Schwangerschaft &amp; Babyzeit per E-Mail. Abmelden geht jederzeit mit einem Klick. Mehr in der <a href="../datenschutz/">Datenschutzerklärung</a>.</span></label>
 <p class="hint fehler" hidden></p>
 <button class="btn" type="submit">Gratis-PDF schicken ✨</button>
 <p class="small">Du bekommst gleich eine Mail zum Bestätigen. Danach kommt das PDF sofort. Schau auch im Spam-Ordner nach.</p>
+<input type="text" name="email_address_check" value="" hidden tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="de">
 </form>
 </div>
 
