@@ -65,3 +65,7 @@ details[open] summary::after{content:"–"}
 details p{margin-top:8px;font-size:16px}
 .notfall{background:#fff;border:3px solid var(--text);border-left:12px solid var(--koralle);border-radius:18px;padding:14px 16px;font-size:16px;margin:22px 0}
 .notfall b{font-family:"Fredoka"}
+.peek{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
+.peek figure{flex:0 0 78%;scroll-snap-align:start}
+.peek img{width:100%;height:auto;display:block;border:3px solid var(--text);border-radius:14px;box-shadow:5px 5px 0 var(--text);background:#fff}
+.peek figcaption{font-size:14px;font-weight:700;margin-top:10px;text-align:center}

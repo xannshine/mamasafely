@@ -1,0 +1,15 @@
+@font-face{font-family:"Fredoka";font-weight:600;src:url("../../docs/assets/fonts/fredoka-latin-600-normal.woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;src:url("../../docs/assets/fonts/fredoka-latin-700-normal.woff2")}
+@font-face{font-family:"Quicksand";font-weight:500;src:url("../../docs/assets/fonts/quicksand-latin-500-normal.woff2")}
+@font-face{font-family:"Quicksand";font-weight:700;src:url("../../docs/assets/fonts/quicksand-latin-700-normal.woff2")}
+:root{--creme:#f5f0e6;--koralle:#f8635f;--text:#2d2d2d;--rosa:#f7c8d4;--gelb:#fde68a;--mint:#a8e6cf}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:794px;height:1123px;overflow:hidden}
+body{background:var(--creme);color:var(--text);font-family:"Quicksand";font-weight:500;font-size:16px;line-height:1.45;position:relative;
+background-image:radial-gradient(rgba(45,45,45,.07) 2px,transparent 2.5px);background-size:30px 30px}
+.blob{position:absolute;border-radius:50%;opacity:.6}
+h1,h2,h3,.k{font-family:"Fredoka"}
+.k{display:inline-block;background:var(--gelb);border:3px solid var(--text);border-radius:40px;box-shadow:3px 3px 0 var(--text);padding:5px 16px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.mark{display:inline-block;background:var(--rosa);border:3px solid var(--text);border-radius:14px;padding:0 12px 4px;box-shadow:4px 4px 0 var(--text)}
+.card{background:#fff;border:3px solid var(--text);border-radius:22px;box-shadow:6px 6px 0 var(--text);padding:18px 20px}
+.foot{position:absolute;bottom:26px;left:56px;right:56px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#666}
