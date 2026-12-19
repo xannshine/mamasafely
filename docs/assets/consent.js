@@ -84,6 +84,8 @@
     document.body.appendChild(d);
   }
   function settingsLink() {
+    var l = document.querySelectorAll("[data-cookies]");
+    if (l.length) { l.forEach(function (x) { x.addEventListener("click", function (e) { e.preventDefault(); banner(); }); }); return; }
     var f = document.querySelector("footer"); if (!f) return;
     var a = document.createElement("a"); a.href = "#"; a.textContent = "Cookie-Einstellungen";
     a.addEventListener("click", function (e) { e.preventDefault(); banner(); });

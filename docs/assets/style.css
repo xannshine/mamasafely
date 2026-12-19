@@ -121,3 +121,34 @@ details p{margin-top:8px;font-size:16px}
 #kaufen .bow{position:absolute;top:-34px;right:18px;width:84px;height:auto;transform:rotate(8deg)}
 .gift{background:var(--rosa);border:2px dashed var(--text);border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px;margin:14px 0 0}
 .xmas{background:#3f8f6b}
+
+/* Vertrauensleiste, Zahlarten, Footer */
+.vbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.vbar>div{display:flex;gap:10px;align-items:flex-start;background:#fff;border:3px solid var(--text);border-radius:18px;box-shadow:4px 4px 0 var(--text);padding:12px}
+.vbar .ic{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--text);display:grid;place-items:center}
+.vbar svg{width:22px;height:22px;fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vbar p{font-size:13px;line-height:1.3;margin:0}
+@media(max-width:899px){.vbar>div{flex-direction:column;gap:8px}}
+.vbar b{display:block;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:15px;margin-bottom:2px}
+@media(min-width:900px){.vbar{position:relative;z-index:1;width:min(1180px,calc(100vw - 24px));margin:26px 0 26px 50%;transform:translateX(-50%);grid-template-columns:repeat(4,1fr);gap:16px}.vbar>div{padding:16px}.vbar p{font-size:14px}}
+.paylabel{font-size:13px;font-weight:700;margin:16px 0 6px}
+.pay{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pm{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:52px;padding:0 8px;background:#fff;border:2px solid var(--text);border-radius:8px}
+.pm svg{height:16px;width:auto}
+.pm[title=Mastercard] svg{height:20px}
+.pm-t{font-size:12px;font-weight:700;color:#1a1f71}
+footer.foot{position:relative;z-index:1;text-align:left;padding:10px 12px 28px;font-size:15px}
+.foot-box{max-width:1180px;margin:0 auto;background:#fff;border:3px solid var(--text);border-radius:28px;box-shadow:7px 7px 0 var(--text);overflow:hidden}
+.foot-in{display:grid;gap:22px;padding:26px 22px}
+.foot-bot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:2px dashed var(--text);padding:14px 22px;font-size:13px}
+.foot-claim{font-family:"Fredoka",system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.2;margin:14px 0 8px}
+.foot-brand p:last-child{font-size:15px;margin:0}
+.foot-col h3{font-family:"Fredoka",system-ui,sans-serif;font-size:17px;margin:0 0 8px}
+.foot-col a{display:block;margin:0 0 6px;color:var(--text);text-decoration:none}
+.foot-col a:hover{text-decoration:underline}
+footer.foot a{margin-left:0;margin-right:0}
+.foot-soc a{display:flex;align-items:center;gap:8px}
+.foot-soc svg{width:26px;height:26px;padding:3px;border-radius:50%;background:var(--rosa);border:2px solid var(--text);flex:none}
+@media(min-width:700px){.foot-in{grid-template-columns:1.6fr 1fr 1fr 1fr;padding:34px 36px}.foot-bot{padding:14px 36px}}
+@media(max-width:699px){.foot-in{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}.foot-col[aria-label="Folge uns"]{grid-column:1/-1}.foot-soc{display:flex;flex-wrap:wrap;gap:6px 16px}}
+#ueber p+p{margin-top:10px}
