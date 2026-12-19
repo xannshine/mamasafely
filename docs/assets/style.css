@@ -46,3 +46,22 @@ footer a{color:var(--text);margin:0 8px}
 .legal p,.legal li{margin-bottom:8px}
 .legal ul{padding-left:20px}
 a{color:var(--text)}
+
+/* Verkaufsseite */
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.price b{font-family:"Fredoka",system-ui,sans-serif;font-size:46px;font-weight:700;line-height:1}
+.price .soon{background:var(--mint);border:2px solid var(--text);border-radius:30px;padding:2px 12px;font-size:14px;font-weight:700}
+.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border:3px solid var(--text);border-radius:50%;background:var(--gelb);font-family:"Fredoka";font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--creme);border:2px solid var(--text);border-radius:30px;padding:4px 12px;font-size:15px;font-weight:700}
+details{border-top:2px dashed rgba(45,45,45,.25);padding:12px 0}
+details:first-of-type{border-top:0;padding-top:0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-family:"Fredoka";font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;font-size:16px}
+.notfall{background:#fff;border:3px solid var(--text);border-left:12px solid var(--koralle);border-radius:18px;padding:14px 16px;font-size:16px;margin:22px 0}
+.notfall b{font-family:"Fredoka"}
