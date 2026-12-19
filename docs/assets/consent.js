@@ -1,9 +1,11 @@
-/* MamaSafely: Einwilligung. Statistik = Microsoft Clarity, Marketing = Meta-Pixel.
+/* MamaSafely: Einwilligung. Statistik = Microsoft Clarity, Marketing = Meta-Pixel + TikTok-Pixel.
    Beides lädt erst nach Zustimmung. IDs unten eintragen. */
 (function () {
   var CLARITY_ID = "zvmf860rxq";
   var META_PIXEL_ID = "1206742491800597"; // Pixel-ID aus dem Meta Events Manager (nur Ziffern)
+  var TIKTOK_PIXEL_ID = "DCJFEDBC77U45FO0M0TG";
   var KEY = "ms-consent2";
+  var V = 2; // Version 2 = TikTok dazu, fragt bestehende Besucher einmal neu
   var PRICE = 19.90;
 
   function get() {
@@ -15,7 +17,7 @@
     } catch (x) {}
     return null;
   }
-  function set(s, m) { try { localStorage.setItem(KEY, JSON.stringify({ s: s, m: m })); } catch (x) {} }
+  function set(s, m) { try { localStorage.setItem(KEY, JSON.stringify({ s: s, m: m, v: V })); } catch (x) {} }
 
   function loadClarity() {
     if (!CLARITY_ID || window.clarity) return;
@@ -37,13 +39,26 @@
     window.fbq("track", "PageView");
     if (/^\/?$|index\.html$/.test(location.pathname)) window.fbq("track", "ViewContent", { content_name: "Kind krank? Was jetzt hilft", value: PRICE, currency: "EUR" });
   }
+  function isStart() { return /^\/?$|index\.html$/.test(location.pathname); }
+  var ITEM = { content_id: "795295", content_type: "product", content_name: "Kind krank? Was jetzt hilft" };
+  function loadTikTok() {
+    if (!TIKTOK_PIXEL_ID || window.ttq) return;
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load(TIKTOK_PIXEL_ID);
+      ttq.page();
+    }(window, document, "ttq");
+    if (isStart()) window.ttq.track("ViewContent", { contents: [ITEM], value: PRICE, currency: "EUR" });
+  }
   // Klick auf den Kauf-Button -> InitiateCheckout
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="checkout-ds24.com"]');
-    if (a && window.fbq) window.fbq("track", "InitiateCheckout", { value: PRICE, currency: "EUR", content_name: "Kind krank? Was jetzt hilft" });
+    if (!a) return;
+    if (window.fbq) window.fbq("track", "InitiateCheckout", { value: PRICE, currency: "EUR", content_name: "Kind krank? Was jetzt hilft" });
+    if (window.ttq) window.ttq.track("InitiateCheckout", { contents: [ITEM], value: PRICE, currency: "EUR" });
   }, true);
 
-  function apply(c) { if (c && c.s) loadClarity(); if (c && c.m) loadMeta(); }
+  function apply(c) { if (c && c.s) loadClarity(); if (c && c.m) { loadMeta(); loadTikTok(); } }
 
   function root() { return location.pathname.split("/").filter(Boolean).length === 0 ? "" : "../"; }
   function banner() {
@@ -53,8 +68,8 @@
     d.id = "cc"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie-Einstellungen");
     d.innerHTML = '<p><b>Cookies? Du entscheidest 🍪</b> Notwendiges läuft immer. Mit deiner Erlaubnis nutzen wir zusätzlich:</p>' +
       '<label class="cc-o"><input type="checkbox" id="cc-s"' + (c.s ? " checked" : "") + '> <span><b>Statistik</b>: Microsoft Clarity zeigt uns, wo die Seite hakt.</span></label>' +
-      '<label class="cc-o"><input type="checkbox" id="cc-m"' + (c.m ? " checked" : "") + '> <span><b>Marketing</b>: Meta-Pixel misst, ob unsere Instagram-Werbung ankommt.</span></label>' +
-      '<p class="cc-s">Dabei werden Cookies gesetzt und Daten an Microsoft bzw. Meta übertragen, auch in die USA. Widerruf jederzeit über „Cookie-Einstellungen“ unten. Mehr in der <a href="' + root() + 'datenschutz/">Datenschutzerklärung</a>.</p>' +
+      '<label class="cc-o"><input type="checkbox" id="cc-m"' + (c.m ? " checked" : "") + '> <span><b>Marketing</b>: Meta- und TikTok-Pixel messen, ob unsere Werbung auf Instagram und TikTok ankommt.</span></label>' +
+      '<p class="cc-s">Dabei werden Cookies gesetzt und Daten an Microsoft, Meta bzw. TikTok übertragen, auch in Länder außerhalb der EU. Widerruf jederzeit über „Cookie-Einstellungen“ unten. Mehr in der <a href="' + root() + 'datenschutz/">Datenschutzerklärung</a>.</p>' +
       '<div class="cc-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="sel">Auswahl speichern</button><button type="button" data-v="all">Alle akzeptieren</button></div>';
     d.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-v");
@@ -63,7 +78,7 @@
       var s = v === "all" ? true : v === "no" ? false : d.querySelector("#cc-s").checked;
       var m = v === "all" ? true : v === "no" ? false : d.querySelector("#cc-m").checked;
       set(s, m); d.remove();
-      if ((old.s && !s && window.clarity) || (old.m && !m && window.fbq)) { location.reload(); return; }
+      if ((old.s && !s && window.clarity) || (old.m && !m && (window.fbq || window.ttq))) { location.reload(); return; }
       apply({ s: s, m: m });
     });
     document.body.appendChild(d);
@@ -78,7 +93,7 @@
     var c = get();
     settingsLink();
     apply(c);
-    var needM = META_PIXEL_ID && (!c || c.m === null || c.m === undefined);
+    var needM = !c || c.m === null || c.m === undefined || (c.v || 1) < V;
     if (!c || needM) banner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
