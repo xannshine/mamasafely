@@ -2,7 +2,7 @@
    Beides lädt erst nach Zustimmung. IDs unten eintragen. */
 (function () {
   var CLARITY_ID = "zvmf860rxq";
-  var META_PIXEL_ID = ""; // Pixel-ID aus dem Meta Events Manager (nur Ziffern)
+  var META_PIXEL_ID = "1206742491800597"; // Pixel-ID aus dem Meta Events Manager (nur Ziffern)
   var KEY = "ms-consent2";
   var PRICE = 19.90;
 
