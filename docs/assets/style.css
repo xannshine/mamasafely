@@ -187,7 +187,3 @@ footer.foot a{margin-left:0;margin-right:0}
 @media(min-width:900px){.b-h1{font-size:52px}.b-img{max-width:620px;margin:0 auto}}
 .b-cta{position:relative;margin-top:22px}
 .b-tag{position:absolute;z-index:2;top:-15px;right:10px;transform:rotate(3deg);background:var(--mint);border:2px solid var(--text);border-radius:30px;box-shadow:2px 2px 0 var(--text);padding:2px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-
-/* Desktop: weiße Kästen so breit wie Blick ins Buch */
-@media(min-width:900px){main>.card,.row2>.card{width:min(1180px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%);padding:28px 36px}}
-@media(min-width:900px){.b-know .bub{max-width:520px}.b-know .bub.r{margin-left:120px}#kaufen .btn,#kaufen .gift{max-width:560px}}
