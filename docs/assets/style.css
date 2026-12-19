@@ -99,3 +99,6 @@ details p{margin-top:8px;font-size:16px}
 .social a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--text)}
 .social svg{width:26px;height:26px;padding:3px;border-radius:50%;background:var(--rosa);border:2px solid var(--text)}
 .social a+a svg{background:var(--mint)}
+.social a+a+a svg{background:var(--gelb)}
+.social{flex-wrap:wrap;gap:10px}
+@media(max-width:420px){.social a{padding:7px 12px 7px 8px;font-size:15px}}
