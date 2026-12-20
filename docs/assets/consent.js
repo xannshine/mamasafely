@@ -88,7 +88,7 @@
       if ((old.s && !s && window.clarity) || (old.m && !m && (window.fbq || window.ttq))) { location.reload(); return; }
       apply({ s: s, m: m });
     });
-    document.body.appendChild(d);
+    if (full) document.body.appendChild(d); else document.body.insertBefore(d, document.body.firstChild);
   }
   function settingsLink() {
     var l = document.querySelectorAll("[data-cookies]");
