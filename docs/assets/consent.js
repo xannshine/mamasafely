@@ -61,19 +61,26 @@
   function apply(c) { if (c && c.s) loadClarity(); if (c && c.m) { loadMeta(); loadTikTok(); } }
 
   function root() { return location.pathname.split("/").filter(Boolean).length === 0 ? "" : "../"; }
-  function banner() {
-    if (document.getElementById("ms-wahl")) return;
+  function banner(full) {
+    var alt = document.getElementById("ms-wahl"); if (alt) { if (!full) return; alt.remove(); }
     var c = get() || {};
     var d = document.createElement("div");
     d.id = "ms-wahl"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Datenschutz-Auswahl");
-    d.innerHTML = '<p><b>Cookies? Du entscheidest 🍪</b> Notwendiges läuft immer. Mit deiner Erlaubnis nutzen wir zusätzlich:</p>' +
-      '<label class="mw-o"><input type="checkbox" id="mw-st"' + (c.s ? " checked" : "") + '> <span><b>Statistik</b>: Microsoft Clarity zeigt uns, wo die Seite hakt.</span></label>' +
-      '<label class="mw-o"><input type="checkbox" id="mw-mk"' + (c.m ? " checked" : "") + '> <span><b>Marketing</b>: Meta- und TikTok-Pixel messen, ob unsere Werbung auf Instagram und TikTok ankommt.</span></label>' +
-      '<p class="mw-s">Dabei werden Cookies gesetzt und Daten an Microsoft, Meta bzw. TikTok übertragen, auch in Länder außerhalb der EU. Widerruf jederzeit über „Cookie-Einstellungen“ unten. Mehr in der <a href="' + root() + 'datenschutz/">Datenschutzerklärung</a>.</p>' +
-      '<div class="mw-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="sel">Auswahl speichern</button><button type="button" data-v="all">Alle akzeptieren</button></div>';
+    if (!full) {
+      d.className = "mw-klein";
+      d.innerHTML = '<p>🍪 Dürfen wir messen, ob unsere Werbung ankommt? (Microsoft Clarity, Meta- und TikTok-Pixel) <a href="#" data-v="mehr">Details &amp; Einstellungen</a></p>' +
+        '<div class="mw-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="all">Okay</button></div>';
+    } else {
+      d.innerHTML = '<p><b>Cookies? Du entscheidest 🍪</b> Notwendiges läuft immer. Mit deiner Erlaubnis nutzen wir zusätzlich:</p>' +
+        '<label class="mw-o"><input type="checkbox" id="mw-st"' + (c.s ? " checked" : "") + '> <span><b>Statistik</b>: Microsoft Clarity zeigt uns, wo die Seite hakt.</span></label>' +
+        '<label class="mw-o"><input type="checkbox" id="mw-mk"' + (c.m ? " checked" : "") + '> <span><b>Marketing</b>: Meta- und TikTok-Pixel messen, ob unsere Werbung auf Instagram und TikTok ankommt.</span></label>' +
+        '<p class="mw-s">Dabei werden Cookies gesetzt und Daten an Microsoft, Meta bzw. TikTok übertragen, auch in Länder außerhalb der EU. Widerruf jederzeit über „Cookie-Einstellungen“ unten. Mehr in der <a href="' + root() + 'datenschutz/">Datenschutzerklärung</a>.</p>' +
+        '<div class="mw-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="sel">Auswahl speichern</button><button type="button" data-v="all">Alle akzeptieren</button></div>';
+    }
     d.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-v");
       if (!v) return;
+      if (v === "mehr") { e.preventDefault(); banner(true); return; }
       var old = get() || {};
       var s = v === "all" ? true : v === "no" ? false : d.querySelector("#mw-st").checked;
       var m = v === "all" ? true : v === "no" ? false : d.querySelector("#mw-mk").checked;
@@ -85,10 +92,10 @@
   }
   function settingsLink() {
     var l = document.querySelectorAll("[data-cookies]");
-    if (l.length) { l.forEach(function (x) { x.addEventListener("click", function (e) { e.preventDefault(); banner(); }); }); return; }
+    if (l.length) { l.forEach(function (x) { x.addEventListener("click", function (e) { e.preventDefault(); banner(true); }); }); return; }
     var f = document.querySelector("footer"); if (!f) return;
     var a = document.createElement("a"); a.href = "#"; a.textContent = "Cookie-Einstellungen";
-    a.addEventListener("click", function (e) { e.preventDefault(); banner(); });
+    a.addEventListener("click", function (e) { e.preventDefault(); banner(true); });
     f.appendChild(document.createTextNode("·")); f.appendChild(a);
   }
   function init() {
