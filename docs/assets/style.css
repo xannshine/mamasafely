@@ -111,11 +111,11 @@ details p{margin-top:8px;font-size:16px}
 #ms-wahl .mw-s{font-size:12px;color:#555;margin-top:8px}
 #ms-wahl button{flex:1 1 auto;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:15px;padding:9px 12px;border:3px solid var(--text);border-radius:40px;box-shadow:3px 3px 0 var(--text);background:#fff;color:var(--text);cursor:pointer}
 #ms-wahl button[data-v=all]{background:var(--mint)}
-#ms-wahl.mw-klein{position:relative;top:auto;left:auto;right:auto;bottom:auto;z-index:3;max-width:none;margin:0;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#2f6e52;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.25);border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;font-size:14px;line-height:1.35;text-align:center}
-#ms-wahl.mw-klein p{margin:0;flex:1 1 100%}
+#ms-wahl.mw-klein{position:relative;top:auto;left:auto;right:auto;bottom:auto;z-index:3;max-width:none;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;background:#2f6e52;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.25);border-radius:0;box-shadow:none;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;font-size:13px;line-height:1.25;text-align:left}
+#ms-wahl.mw-klein p{margin:0;flex:1 1 auto;min-width:0}
 #ms-wahl.mw-klein a{color:#fff;font-weight:700;text-decoration:underline}
-#ms-wahl.mw-klein .mw-b{margin:0;display:flex;gap:10px;flex:1 1 100%;max-width:420px}
-#ms-wahl.mw-klein button{flex:1 1 0;font-size:15px;padding:7px 10px;border:0;box-shadow:none;border-radius:40px;background:#2d2d2d;color:#fff}
+#ms-wahl.mw-klein .mw-b{margin:0;display:flex;gap:6px;flex:none}
+#ms-wahl.mw-klein button{width:84px;flex:none;font-size:13px;padding:5px 0;border:0;box-shadow:none;border-radius:40px;background:#2d2d2d;color:#fff}
 #ms-wahl.mw-klein button[data-v=all]{background:#2d2d2d;color:#fff}
 
 /* Weihnachtsdeko */
