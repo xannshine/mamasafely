@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F5F0E6">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -137,6 +137,6 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 <script>(()=>{const st=document.querySelector('.sticky'),hero=document.querySelector('main .btn'),k=document.getElementById('kaufen');
 const io=new IntersectionObserver(()=>{const h=hero.getBoundingClientRect().bottom<0,kv=k.getBoundingClientRect();const inK=kv.top<innerHeight&&kv.bottom>0;st.classList.toggle('on',h&&!inK)});
 [hero,k].forEach(e=>io.observe(e));addEventListener('scroll',()=>{const kv=k.getBoundingClientRect();st.classList.toggle('on',hero.getBoundingClientRect().bottom<0&&!(kv.top<innerHeight&&kv.bottom>0))},{passive:true})})();</script>
-<script src="assets/consent.js?v=8" defer></script>
+<script src="assets/consent.js?v=9" defer></script>
 </body>
 </html>

@@ -68,7 +68,7 @@
     d.id = "ms-wahl"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Datenschutz-Auswahl");
     if (!full) {
       d.className = "mw-klein";
-      d.innerHTML = '<p>🍪 Dürfen wir messen, ob unsere Werbung ankommt? (Microsoft Clarity, Meta- und TikTok-Pixel) <a href="#" data-v="mehr">Details &amp; Einstellungen</a></p>' +
+      d.innerHTML = '<p>🍪 Dürfen wir messen, ob unsere Werbung ankommt? <a href="#" data-v="mehr">Details</a></p>' +
         '<div class="mw-b"><button type="button" data-v="no">Ablehnen</button><button type="button" data-v="all">Okay</button></div>';
     } else {
       d.innerHTML = '<p><b>Cookies? Du entscheidest 🍪</b> Notwendiges läuft immer. Mit deiner Erlaubnis nutzen wir zusätzlich:</p>' +
