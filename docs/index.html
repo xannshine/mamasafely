@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F5F0E6">
-<link rel="stylesheet" href="assets/style.css?v=34">
+<link rel="stylesheet" href="assets/style.css?v=35">
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -119,6 +119,8 @@
 
 </div>
 
+<a href="#" class="nk-teaser" data-notfallkarte hidden><span class="nk-i" aria-hidden="true">🧲</span><span><b>Noch nicht so weit? Hol dir die Notfallkarte gratis</b><span>Warnzeichen und wichtige Nummern für den Kühlschrank, per Mail.</span></span></a>
+
 <div class="card" id="ueber">
 <h2>Über MamaSafely</h2>
 <p>Wir erklären Eltern auf Instagram, TikTok und YouTube, was in Schwangerschaft und Babyzeit wirklich wichtig ist. Alles nach den Empfehlungen von Hebammen, Kinderärzten und offiziellen Stellen, jede Aussage mit mindestens zwei Quellen geprüft. Wir ersetzen keine Arztpraxis, wir helfen dir, ruhig zu bleiben. Unsere Illustrationen entstehen mit KI.</p>
@@ -153,5 +155,6 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 const io=new IntersectionObserver(()=>{const h=hero.getBoundingClientRect().bottom<0,kv=k.getBoundingClientRect();const inK=kv.top<innerHeight&&kv.bottom>0;st.classList.toggle('on',h&&!inK)});
 [hero,k].forEach(e=>io.observe(e));addEventListener('scroll',()=>{const kv=k.getBoundingClientRect();st.classList.toggle('on',hero.getBoundingClientRect().bottom<0&&!(kv.top<innerHeight&&kv.bottom>0))},{passive:true})})();</script>
 <script src="assets/consent.js?v=11" defer></script>
+<script src="assets/notfallkarte.js?v=1" defer></script>
 </body>
 </html>
