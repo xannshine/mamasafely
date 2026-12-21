@@ -215,3 +215,8 @@ html,body{overflow-x:hidden;max-width:100%}
 #ms-wahl.mw-klein a{color:var(--text)}
 #ms-wahl.mw-klein button,#ms-wahl.mw-klein button[data-v=all]{background:#fff;color:var(--text);border:2px solid var(--text);box-shadow:2px 2px 0 var(--text)}
 #ms-wahl.mw-klein{position:sticky;top:0;z-index:90}
+.vorteile .vt{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.vorteile .vt-i{flex:none;width:46px;height:46px;border:2px solid var(--text);border-radius:14px;background:var(--gelb);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:2px 2px 0 var(--text)}
+.vorteile .vt:nth-child(3) .vt-i{background:var(--mint)}
+.vorteile .vt:nth-child(4) .vt-i{background:var(--rosa)}
+.vorteile p{margin:0;font-size:15.5px}
