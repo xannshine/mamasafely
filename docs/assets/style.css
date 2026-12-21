@@ -250,4 +250,4 @@ html,body{overflow-x:hidden;max-width:100%}
 
 a.b-scene{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-#kaufen{scroll-margin-top:80px}
+#kaufen,#kennst{scroll-margin-top:80px}
