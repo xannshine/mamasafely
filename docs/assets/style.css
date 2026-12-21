@@ -209,3 +209,5 @@ footer.foot a{margin-left:0;margin-right:0}
 .buy-img{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 12px}
 .tags span i{font-style:normal;margin-right:5px}
 .b-scene + .b-txt{margin-top:14px}
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
