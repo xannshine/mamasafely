@@ -245,7 +245,5 @@ html,body{overflow-x:hidden;max-width:100%}
 .nk-teaser b{font-family:"Fredoka",system-ui,sans-serif;font-size:18px;display:block}
 .nk-teaser span{font-size:14px}
 .nk-karte input[hidden]{display:none!important}
-.bv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.bv-chips span{background:var(--creme);border:2px solid var(--text);border-radius:30px;padding:2px 10px;font-size:13px;font-weight:700}
-.bv-chips .bv-stand{background:var(--mint)}
+.b-vertrauen .bv-quelle{margin:4px 0 6px;font-size:12.5px;line-height:1.4;color:#6b6b6b}
 .b-vertrauen a{font-size:14px}
