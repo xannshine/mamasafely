@@ -214,3 +214,4 @@ html,body{overflow-x:hidden;max-width:100%}
 #ms-wahl.mw-klein{background:var(--gelb);color:var(--text);border-bottom:3px solid var(--text)}
 #ms-wahl.mw-klein a{color:var(--text)}
 #ms-wahl.mw-klein button,#ms-wahl.mw-klein button[data-v=all]{background:#fff;color:var(--text);border:2px solid var(--text);box-shadow:2px 2px 0 var(--text)}
+#ms-wahl.mw-klein{position:sticky;top:0;z-index:90}
