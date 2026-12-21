@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F5F0E6">
-<link rel="stylesheet" href="assets/style.css?v=26">
+<link rel="stylesheet" href="assets/style.css?v=27">
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -48,11 +48,11 @@
 <div class="buch-row">
 <button type="button" class="nav prev" aria-label="Zurück">‹</button>
 <div class="peek" id="peek">
-<figure><button type="button" class="pv" data-i="0" aria-label="Seite Fieber: Wann zum Arzt groß ansehen"><img src="assets/vorschau/fieber.jpg" alt="Seite Fieber: Wann zum Arzt" loading="lazy" width="900" height="1274"></button><figcaption>Fieber: Wann zum Arzt?</figcaption></figure>
-<figure><button type="button" class="pv" data-i="1" aria-label="Beispielseite Hand-Mund-Fuß-Krankheit groß ansehen"><img src="assets/vorschau/beispiel.jpg" alt="Beispielseite Hand-Mund-Fuß-Krankheit" loading="lazy" width="900" height="1274"></button><figcaption>Hand-Mund-Fuß</figcaption></figure>
-<figure><button type="button" class="pv" data-i="2" aria-label="Notfallkarte zum Ausdrucken groß ansehen"><img src="assets/vorschau/notfallkarte.jpg" alt="Notfallkarte zum Ausdrucken" loading="lazy" width="900" height="1274"></button><figcaption>Notfallkarte</figcaption></figure>
-<figure><button type="button" class="pv" data-i="3" aria-label="Inhaltsverzeichnis groß ansehen"><img src="assets/vorschau/inhalt.jpg" alt="Inhaltsverzeichnis" loading="lazy" width="900" height="1274"></button><figcaption>Inhalt</figcaption></figure>
-<figure><button type="button" class="pv" data-i="4" aria-label="Cover des Ratgebers groß ansehen"><img src="assets/vorschau/cover.jpg" alt="Cover des Ratgebers" loading="lazy" width="900" height="1274"></button><figcaption>Cover</figcaption></figure>
+<figure><button type="button" class="pv" data-i="0" aria-label="Seite Fieber: Wann zum Arzt groß ansehen"><img src="assets/vorschau/fieber.jpg" alt="Seite Fieber: Wann zum Arzt" width="900" height="1274"></button><figcaption>Fieber: Wann zum Arzt?</figcaption></figure>
+<figure><button type="button" class="pv" data-i="1" aria-label="Beispielseite Hand-Mund-Fuß-Krankheit groß ansehen"><img src="assets/vorschau/beispiel.jpg" alt="Beispielseite Hand-Mund-Fuß-Krankheit" width="900" height="1274"></button><figcaption>Hand-Mund-Fuß</figcaption></figure>
+<figure><button type="button" class="pv" data-i="2" aria-label="Notfallkarte zum Ausdrucken groß ansehen"><img src="assets/vorschau/notfallkarte.jpg" alt="Notfallkarte zum Ausdrucken" width="900" height="1274"></button><figcaption>Notfallkarte</figcaption></figure>
+<figure><button type="button" class="pv" data-i="3" aria-label="Inhaltsverzeichnis groß ansehen"><img src="assets/vorschau/inhalt.jpg" alt="Inhaltsverzeichnis" width="900" height="1274"></button><figcaption>Inhalt</figcaption></figure>
+<figure><button type="button" class="pv" data-i="4" aria-label="Cover des Ratgebers groß ansehen"><img src="assets/vorschau/cover.jpg" alt="Cover des Ratgebers" width="900" height="1274"></button><figcaption>Cover</figcaption></figure>
 </div>
 <button type="button" class="nav next" aria-label="Weiter">›</button>
 </div>
@@ -127,9 +127,12 @@
 <div class="lb" id="lb" hidden><button type="button" class="lb-x" aria-label="Schließen">✕</button><div class="lb-box"><button type="button" class="nav lb-prev" aria-label="Vorherige Seite">‹</button><img id="lbimg" alt=""><button type="button" class="nav lb-next" aria-label="Nächste Seite">›</button></div><p id="lbcap"></p></div>
 <script>
 (()=>{const peek=document.getElementById('peek'),figs=[...peek.querySelectorAll('figure')];
-const step=()=>figs[0].getBoundingClientRect().width+16;
-document.querySelector('.buch .prev').onclick=()=>peek.scrollBy({left:-step(),behavior:'smooth'});
-document.querySelector('.buch .next').onclick=()=>peek.scrollBy({left:step(),behavior:'smooth'});
+const pb=document.querySelector('.buch .prev'),nb=document.querySelector('.buch .next');
+const cur=()=>{const c=peek.scrollLeft+peek.clientWidth/2;let b=0,d=1e9;figs.forEach((f,k)=>{const m=f.offsetLeft+f.offsetWidth/2-peek.offsetLeft;const x=Math.abs(m-c);if(x<d){d=x;b=k}});return b};
+const go=k=>{k=Math.max(0,Math.min(figs.length-1,k));const f=figs[k];const max=peek.scrollWidth-peek.clientWidth;peek.scrollTo({left:Math.max(0,Math.min(max,f.offsetLeft-peek.offsetLeft-(peek.clientWidth-f.offsetWidth)/2)),behavior:'smooth'})};
+const upd=()=>{const k=cur(),max=peek.scrollWidth-peek.clientWidth;pb.disabled=peek.scrollLeft<=2;nb.disabled=peek.scrollLeft>=max-2||k>=figs.length-1};
+pb.onclick=()=>go(cur()-1);nb.onclick=()=>go(cur()+1);
+peek.addEventListener('scroll',()=>{clearTimeout(peek._t);peek._t=setTimeout(upd,80)},{passive:true});addEventListener('resize',upd);upd();
 const lb=document.getElementById('lb'),img=document.getElementById('lbimg'),cap=document.getElementById('lbcap');let i=0;
 const show=n=>{i=(n+figs.length)%figs.length;const f=figs[i];img.src=f.querySelector('img').src;img.alt=f.querySelector('img').alt;cap.textContent=f.querySelector('figcaption').textContent+'  ·  '+(i+1)+' / '+figs.length;};
 peek.querySelectorAll('.pv').forEach(b=>b.onclick=()=>{show(+b.dataset.i);lb.hidden=false;document.body.style.overflow='hidden';});
