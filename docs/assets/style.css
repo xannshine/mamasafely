@@ -193,3 +193,9 @@ footer.foot a{margin-left:0;margin-right:0}
 @media(min-width:900px){.b-h1{font-size:52px}.b-img{max-width:620px;margin:0 auto}}
 .b-cta{position:relative;margin-top:22px}
 .b-tag{position:absolute;z-index:2;top:-15px;right:10px;transform:rotate(3deg);background:var(--mint);border:2px solid var(--text);border-radius:30px;box-shadow:2px 2px 0 var(--text);padding:2px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+
+.b-vertrauen{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--text);border-radius:16px;box-shadow:3px 3px 0 var(--text);padding:10px 12px;margin:14px auto 0;max-width:420px;font-size:14px;line-height:1.4}
+.b-vertrauen p{margin:0}
+.b-vertrauen .bv-i{font-size:22px;line-height:1}
+.b-vertrauen a{color:var(--text);font-weight:700}
+.buch-sub{text-align:center;font-size:14px;margin:-4px 0 10px}
