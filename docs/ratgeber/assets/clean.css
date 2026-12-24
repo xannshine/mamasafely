@@ -131,3 +131,12 @@ footer{padding-bottom:110px}
 .pm svg{height:20px;width:auto;display:block}
 .end{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .end .copy,.end .logos{margin:0}
+
+/* Kaufen-Buttons: kräftiges Orange, nur dafür reserviert */
+.btn{background:#e8530a;font-size:19px;box-shadow:0 10px 22px -8px #b03a00a6}
+.btn:hover{background:#c94404}
+.btn.small{font-size:18px;box-shadow:none}
+.btn.wide{min-height:64px;font-size:21px}
+.btn.mid{margin-top:26px;width:100%;padding:0 12px}
+.center{margin-top:44px;text-align:center}
+@media(max-width:820px){.center .btn{width:100%}}
