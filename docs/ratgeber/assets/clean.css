@@ -129,6 +129,7 @@ footer{padding-bottom:110px}
 .hero .btn{background:var(--gelb);color:var(--ink);margin-top:28px}
 .hero .btn:hover{background:#fff}
 .bildinfo{position:absolute;z-index:2;right:12px;bottom:8px;font-size:13px;color:#fff;text-shadow:0 0 6px #2b1a0f}
+.nur-handy{display:none}
 .band{position:relative;background:var(--gelb);overflow:hidden;color:var(--ink)}
 .run{display:flex;width:max-content;animation:lauf 84s linear infinite}
 .run:hover,.band.halt .run{animation-play-state:paused}
@@ -160,7 +161,8 @@ footer p,footer nav a{color:#d3e0d5}
 .top .w{justify-content:center;height:68px}.top nav{display:none}
 .hero{min-height:calc(100svh - 52px);max-height:820px;align-items:flex-end}
 .hero:before{background:linear-gradient(180deg,#2b1a0f66 0,#2b1a0f00 18%,#2b1a0f00 34%,#2b1a0fd0 66%,#2b1a0ff2 100%)}
-.bg{object-position:50% 12%}
+.bg{object-position:58% 0}
+.nur-handy{display:inline}.nur-pc{display:none}
 .hero .w{margin:auto auto 0}
 .hero .txt{padding-block:0 40px}
 .hero h1{font-size:clamp(33px,9.200vw,42px)}
