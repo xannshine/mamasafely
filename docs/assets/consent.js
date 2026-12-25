@@ -6,7 +6,7 @@
   var TIKTOK_PIXEL_ID = "DCJFEDBC77U45FO0M0TG";
   var KEY = "ms-consent2";
   var V = 2; // Version 2 = TikTok dazu, fragt bestehende Besucher einmal neu
-  var PRICE = 19.90;
+  var PRICE = window.MS_PREIS || 19.90; // /ratgeber/ setzt den Preis selbst (clean.js)
 
   function get() {
     try {
@@ -37,9 +37,9 @@
     }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", META_PIXEL_ID);
     window.fbq("track", "PageView");
-    if (/^\/?$|index\.html$/.test(location.pathname)) window.fbq("track", "ViewContent", { content_name: "Kind krank? Was jetzt hilft", value: PRICE, currency: "EUR" });
+    if (isStart()) window.fbq("track", "ViewContent", { content_name: "Kind krank? Was jetzt hilft", value: PRICE, currency: "EUR" });
   }
-  function isStart() { return /^\/?$|index\.html$/.test(location.pathname); }
+  function isStart() { return /^\/?$|index\.html$|^\/ratgeber\/?$/.test(location.pathname); }
   var ITEM = { content_id: "795295", content_type: "product", content_name: "Kind krank? Was jetzt hilft" };
   function loadTikTok() {
     if (!TIKTOK_PIXEL_ID || window.ttq) return;

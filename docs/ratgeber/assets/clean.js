@@ -1,6 +1,14 @@
 {
   const $ = id => document.getElementById(id);
 
+  // Preis: bis einschließlich 26.12.2026 Weihnachtspreis, danach automatisch 29,90 € (deutsche Zeit)
+  const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+  window.MS_PREIS = heute <= '2026-12-26' ? 19.90 : 29.90;
+  if (window.MS_PREIS > 20) {
+    document.querySelectorAll('[data-preis]').forEach(e => { e.textContent = '29,90 €'; });
+    document.querySelectorAll('[data-aktion]').forEach(e => e.remove());
+  }
+
   // Ampel-Beispiele, Wortlaut aus dem Ratgeber (Seiten 21, 27, 13)
   const AMPEL = [
     ['Dein Kind wird auf dem Arm und an der frischen Luft ruhiger und atmet leichter.',
