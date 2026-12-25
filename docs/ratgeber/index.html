@@ -10,29 +10,40 @@
 <meta property="og:image" content="https://www.mamasafely.de/assets/vorschau/mockup.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="assets/clean.css?v=2">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="stylesheet" href="assets/clean.css?v=3">
 </head>
 <body>
 <header class="top"><div class="w">
 <a class="logo" href="#start">MamaSafely</a>
 <nav aria-label="Seite"><a href="#ampel">Beispiel</a><a href="#inhalt">Inhalt</a><a href="#quellen">Quellen</a><a href="#fragen">Fragen</a></nav>
-<a class="btn small" href="#kaufen">Zum Ratgeber</a>
 </div></header>
 
 <main id="start">
-<section class="hero"><div class="w">
-<div class="txt">
-<h1>Wissen, wann dein Kind zum Arzt muss</h1>
-<p class="lead">Der Ratgeber „Kind krank? Was jetzt hilft“ erklärt 12 häufige Kinderkrankheiten auf je zwei Seiten: erkennen, zu Hause helfen, Warnzeichen.</p>
-<div class="cta"><a class="btn" id="herobtn" href="#kaufen">Ratgeber holen für 29,90 €</a><span>PDF, 42 Seiten, sofort als Download</span></div>
-</div>
+<section class="hero">
+<!-- Titelbild tauschen: titel-handy.jpg (1080x1600) und titel-breit.jpg (2000x1100) ersetzen, unten "Illustration" in "KI-Bild" ändern -->
+<picture><source media="(min-width:821px)" srcset="assets/titel-breit.jpg"><img class="bg" src="assets/titel-handy.jpg" width="1080" height="1600" alt="Eine Mama hält abends ihr Kind im Arm" fetchpriority="high"></picture>
+<div class="w"><div class="txt">
+<h1>Dein Kind ist krank? Hier steht, was jetzt hilft.</h1>
+<p class="lead">12 Kinderkrankheiten, jede mit Ampel: zu Hause, Praxis oder 112.</p>
+<a class="btn" id="herobtn" href="#produkt">Ratgeber ansehen</a>
+</div></div>
+<span class="bildinfo">Illustration</span>
+</section>
+<div class="band"><div class="run"><ul><li>12 Kinderkrankheiten</li><li>Ampel für jede Krankheit</li><li>Quelle: S3-Leitlinie Fiebermanagement</li><li>Quelle: Robert Koch-Institut</li><li>9 Studien nachgeschlagen</li></ul><ul aria-hidden="true"><li>12 Kinderkrankheiten</li><li>Ampel für jede Krankheit</li><li>Quelle: S3-Leitlinie Fiebermanagement</li><li>Quelle: Robert Koch-Institut</li><li>9 Studien nachgeschlagen</li></ul><ul aria-hidden="true"><li>12 Kinderkrankheiten</li><li>Ampel für jede Krankheit</li><li>Quelle: S3-Leitlinie Fiebermanagement</li><li>Quelle: Robert Koch-Institut</li><li>9 Studien nachgeschlagen</li></ul><ul aria-hidden="true"><li>12 Kinderkrankheiten</li><li>Ampel für jede Krankheit</li><li>Quelle: S3-Leitlinie Fiebermanagement</li><li>Quelle: Robert Koch-Institut</li><li>9 Studien nachgeschlagen</li></ul></div><button type="button" id="stop" aria-pressed="false" aria-label="Laufband anhalten"><svg viewBox="0 0 12 12"><path d="M3 2v8M9 2v8"/></svg></button></div>
+
+<section id="produkt"><div class="w two">
 <div class="prod">
 <img class="cover" src="assets/s1.jpg" width="910" height="1287" alt="Titelseite des Ratgebers Kind krank? Was jetzt hilft">
 <div class="phone"><div class="screen"><div class="bar">Kind krank.pdf</div><img src="assets/s21.jpg" width="910" height="1287" alt="Ratgeber auf dem Handy: Seite Pseudokrupp, wann zum Arzt"><img src="assets/s26.jpg" width="910" height="1287" alt=""></div></div>
 </div>
+<div class="txt">
+<h2>Zwei Seiten pro Krankheit. Mehr brauchst du nachts nicht.</h2>
+<p>Woran du sie erkennst, was zu Hause hilft und welche Warnzeichen zählen. 42 Seiten als PDF, für dein Handy und zum Ausdrucken.</p>
+<a class="btn" href="#kaufen">Ratgeber holen für 29,90 €</a>
+</div>
 </div></section>
-
+<div class="bogen gelb" aria-hidden="true"></div>
 <section class="trust" aria-label="Auf einen Blick"><div class="w">
 <div><svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8.5 13h7M8.5 16.5h5"/></svg><p><b>Mit Quellen belegt</b>Jede Aussage mit mindestens zwei Quellen geprüft</p></div>
 <div><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg><p><b>Sofort da</b>Download direkt nach dem Kauf, auch per <span class="nb">E-Mail</span></p></div>
@@ -107,6 +118,7 @@
 </dl>
 </div></section>
 
+<div class="bogen lachs" aria-hidden="true"></div>
 <section class="buy" id="kaufen"><div class="w two">
 <div class="prod one"><img class="cover" src="assets/s1.jpg" width="910" height="1287" alt="Ratgeber Kind krank? Was jetzt hilft"><img class="cover back" src="assets/s39.jpg" width="910" height="1287" alt="Notfallkarte aus dem Ratgeber"></div>
 <div class="txt">
@@ -147,6 +159,6 @@
 
 <div class="sticky" id="sticky"><p><b>29,90 €</b>PDF, sofort da</p><a class="btn" href="#kaufen">Ratgeber holen</a></div>
 <dialog id="lb" aria-label="Seite vergrößert"><button type="button" id="lbx">Schließen</button><img id="lbi" alt=""></dialog>
-<script src="assets/clean.js"></script>
+<script src="assets/clean.js?v=3"></script>
 </body>
 </html>

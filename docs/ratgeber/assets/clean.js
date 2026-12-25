@@ -19,6 +19,12 @@
     AMPEL[i].forEach((text, k) => { $('a' + k).textContent = text; });
   }));
 
+  // Laufband anhalten
+  $('stop').addEventListener('click', () => {
+    const halt = document.querySelector('.band').classList.toggle('halt');
+    $('stop').setAttribute('aria-pressed', halt);
+  });
+
   // Seite vergrößern
   const lb = $('lb');
   document.querySelectorAll('#pages button').forEach(b => b.addEventListener('click', () => {
