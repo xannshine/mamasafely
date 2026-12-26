@@ -6,7 +6,7 @@
   var TIKTOK_PIXEL_ID = "DCJFEDBC77U45FO0M0TG";
   var KEY = "ms-consent2";
   var V = 2; // Version 2 = TikTok dazu, fragt bestehende Besucher einmal neu
-  var PRICE = window.MS_PREIS || 19.90; // /ratgeber/ setzt den Preis selbst (clean.js)
+  var PRICE = window.MS_PREIS || 24.90; // Startseite und /ratgeber/ setzen den Preis selbst (ratgeber/assets/clean.js)
 
   function get() {
     try {

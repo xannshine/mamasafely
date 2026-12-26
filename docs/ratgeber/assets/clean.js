@@ -9,6 +9,9 @@
     document.querySelectorAll('[data-aktion]').forEach(e => e.remove());
   }
 
+  // Links von Unterseiten auf „Über uns“ (/#ueber) klappen die Antwort auf
+  if (location.hash === '#ueber') $('ueber').open = true;
+
   // Ampel-Beispiele, Wortlaut aus dem Ratgeber (Seiten 21, 27, 13)
   const AMPEL = [
     ['Dein Kind wird auf dem Arm und an der frischen Luft ruhiger und atmet leichter.',
