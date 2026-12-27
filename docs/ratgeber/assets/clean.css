@@ -1,5 +1,5 @@
 @font-face{font-family:Figtree;src:url(figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light;--ink:#1b3f30;--mute:#4d6156;--main:#1f4d3a;--deep:#1f4d3a;--tint:#fbb39b;--soft:#f7f0a9;--line:#e3dfcd;--page:#fffbf1;--gelb:#f7f0a9;--lachs:#fbb39b;--beere:#a83263}
+:root{color-scheme:light;--ink:#1b3f30;--mute:#4d6156;--main:#1f4d3a;--deep:#1f4d3a;--tint:#fbb39b;--soft:#f7f0a9;--line:#e3dfcd;--page:#fffbf1;--gelb:#f7f0a9;--lachs:#fbb39b;--beere:#a83263;--knopf:#c4245f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -111,8 +111,8 @@ footer{padding-bottom:110px}
 
 
 /* Look 25.12.2026: Creme, Dunkelgrün, Hellgelb, Lachs */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:10px;background:var(--main);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
-.btn:hover{background:#143628}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:10px;background:var(--knopf);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+.btn:hover{background:#a31a4d}
 .top{position:absolute;z-index:5;inset:0 0 auto}
 .top .w{display:flex;align-items:center;height:76px}
 .top .logo{color:#fff;font-size:25px}
@@ -126,8 +126,7 @@ footer{padding-bottom:110px}
 .hero .w{z-index:2}
 .hero .txt{max-width:500px;padding-block:96px 48px}
 .hero .lead{color:#fff;font-size:20px;margin-top:18px;text-wrap:balance}
-.hero .btn{background:var(--gelb);color:var(--ink);margin-top:28px}
-.hero .btn:hover{background:#fff}
+.hero .btn{margin-top:28px}
 .bildinfo{position:absolute;z-index:2;right:12px;bottom:8px;font-size:13px;color:#fff;text-shadow:0 0 6px #2b1a0f}
 .band{position:relative;background:var(--gelb);overflow:hidden;color:var(--ink)}
 .run{display:flex;width:max-content;animation:lauf 84s linear infinite}
