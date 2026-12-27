@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wie hilfreich war der Ratgeber? | MamaSafely</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f0a9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="bewertung.css?v=1">
+</head>
+<body>
+<header class="kopf"><div class="w">
+<a class="logo" href="/">MamaSafely</a>
+<h1 id="titel" tabindex="-1">Wie hilfreich war der Ratgeber?</h1>
+<p id="unter">Kind krank? Was jetzt hilft</p>
+</div></header>
+<div class="bogen" aria-hidden="true"></div>
+<main class="w">
+<!-- action: Adresse aus Form.taxi eintragen (https://form.taxi/s/CODE) -->
+<form id="f" method="post" action="" novalidate>
+<fieldset class="sterne">
+<legend>Tippe auf die Sterne</legend>
+<div class="reihe" id="reihe">
+<label><input type="radio" name="Sterne" value="1" required><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><span class="vh">1 Stern, gar nicht hilfreich</span></label>
+<label><input type="radio" name="Sterne" value="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><span class="vh">2 Sterne, wenig hilfreich</span></label>
+<label><input type="radio" name="Sterne" value="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><span class="vh">3 Sterne, teils hilfreich</span></label>
+<label><input type="radio" name="Sterne" value="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><span class="vh">4 Sterne, hilfreich</span></label>
+<label><input type="radio" name="Sterne" value="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg><span class="vh">5 Sterne, sehr hilfreich</span></label>
+</div>
+<p class="wort" id="wort" aria-hidden="true">1 = gar nicht, 5 = sehr hilfreich</p>
+</fieldset>
+
+<div id="mehr">
+<label class="feld" for="k">Was hat dir geholfen, was hat gefehlt? <i>freiwillig</i></label>
+<textarea id="k" name="Kommentar" rows="4" maxlength="1000" aria-describedby="kh"></textarea>
+<p class="hilfe" id="kh">Bitte ohne Namen und ohne Angaben zur Gesundheit deines Kindes.</p>
+
+<label class="feld" for="v">Dein Vorname <i>freiwillig</i></label>
+<input id="v" name="Vorname" type="text" maxlength="40" autocomplete="given-name">
+
+<label class="haken"><input type="checkbox" id="e" name="Veroeffentlichen" value="ja"><span>Ihr dürft meine Bewertung mit Sternen, Kommentar und Vornamen veröffentlichen: auf mamasafely.de, in euren Social-Media-Kanälen und in eurer Werbung. <i>freiwillig</i></span></label>
+<p class="hilfe ein">Ohne Häkchen lesen nur wir sie. Du kannst dein Ja jederzeit per Mail an <a href="mailto:mamasafely@web.de">mamasafely@web.de</a> zurücknehmen.</p>
+
+<div id="kauf">
+<label class="feld" for="m">E-Mail-Adresse von deinem Kauf <i>freiwillig</i></label>
+<input id="m" name="Kauf-E-Mail" type="email" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="mh">
+<p class="hilfe" id="mh">Damit prüfen wir, dass du den Ratgeber wirklich gekauft hast. Wir veröffentlichen sie nicht und schicken dir keine Werbung.</p>
+</div>
+
+<div class="fa" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="fehler" id="fehler" role="alert"></p>
+<button type="submit" id="los">Bewertung abschicken</button>
+<p class="hilfe">Wie wir mit deinen Angaben umgehen, steht in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+</div>
+</form>
+
+<div id="danke" hidden>
+<p id="dtext">Wir lesen jede Rückmeldung und verbessern damit den Ratgeber.</p>
+<p>Möchtest du später etwas ändern oder löschen? Schreib uns an <a href="mailto:mamasafely@web.de">mamasafely@web.de</a> und nenne diesen Code:</p>
+<p class="code" id="code"></p>
+</div>
+</main>
+<footer><div class="w"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></footer>
+<script src="bewertung.js?v=1"></script>
+</body>
+</html>
