@@ -223,3 +223,9 @@ main{position:relative}
 .pages span{text-wrap:balance}
 #lbi{width:100%}
 dialog{width:min(94vw,520px)}
+/* Rückmeldung */
+.stimme{padding-block:clamp(48px,6.5vw,84px)}
+.stimme figure{margin:0;max-width:860px}
+.stimme blockquote{margin:0;font-size:clamp(23px,2.7vw,32px);line-height:1.32;font-weight:600;letter-spacing:-.015em;text-wrap:pretty}
+.stimme figcaption{margin-top:20px;color:var(--mute);font-size:16px;max-width:36em}
+.stimme b{color:var(--ink)}
