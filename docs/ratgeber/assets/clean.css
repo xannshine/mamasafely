@@ -227,6 +227,9 @@ dialog{width:min(94vw,520px)}
 .stimmen h2{font-size:clamp(26px,3vw,36px);text-align:center}
 .kacheln{list-style:none;padding:0;margin-top:26px;display:flex;justify-content:center;gap:16px}
 .kacheln li{flex:0 1 540px;background:#fff;border-radius:22px;padding:24px}
+.sterne{display:flex;gap:3px;margin-top:16px}
+.sterne svg{width:24px;height:24px;fill:#e9a81c}
+.sterne+h3{margin-top:10px!important}
 .kacheln h3{margin-top:18px;font-size:20px;line-height:1.25;text-wrap:balance}
 .wer{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35;color:var(--mute)}
 .wer img{width:52px;height:52px;flex:none;border-radius:50%}
