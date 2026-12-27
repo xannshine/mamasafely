@@ -1,13 +1,8 @@
 {
   const $ = id => document.getElementById(id);
 
-  // Preis: bis einschließlich 26.12.2026 Weihnachtspreis, danach automatisch 24,90 € (deutsche Zeit)
-  const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
-  window.MS_PREIS = heute <= '2026-12-26' ? 19.90 : 24.90;
-  if (window.MS_PREIS > 20) {
-    document.querySelectorAll('[data-preis]').forEach(e => { e.textContent = '24,90 €'; });
-    document.querySelectorAll('[data-aktion]').forEach(e => e.remove());
-  }
+  // Preis für den Meta-/TikTok-Pixel (consent.js), muss zum Preis im HTML und bei Digistore passen
+  window.MS_PREIS = 24.90;
 
   // Links von Unterseiten auf „Über uns“ (/#ueber) klappen die Antwort auf
   if (location.hash === '#ueber') $('ueber').open = true;
