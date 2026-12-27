@@ -223,13 +223,18 @@ main{position:relative}
 .pages span{text-wrap:balance}
 #lbi{width:100%}
 dialog{width:min(94vw,520px)}
-/* Rückmeldung */
-.stimme{padding-block:clamp(48px,6.5vw,84px)}
-.stimme figure{margin:0;max-width:860px}
-.stimme blockquote{margin:0;font-size:clamp(23px,2.7vw,32px);line-height:1.32;font-weight:600;letter-spacing:-.015em;text-wrap:pretty}
-.stimme figcaption{margin-top:20px;color:var(--mute);font-size:16px;max-width:36em}
-.stimme b{color:var(--ink)}
-.stimme figcaption{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px 16px;align-items:center;margin-top:26px}
-.stimme img{width:76px;height:76px;border-radius:50%}
-.stimme figcaption b{display:block;font-size:19px}
-.stimme .wie{grid-column:1/-1;font-size:15px}
+/* Rückmeldungen */
+.stimmen{background:#cdebd8;padding-block:clamp(44px,6vw,76px)}
+.stimmen h2{font-size:clamp(26px,3vw,36px);text-align:center}
+.kacheln{list-style:none;padding:0;margin-top:26px;display:flex;justify-content:center;gap:16px}
+.kacheln li{flex:0 1 540px;background:#fff;border-radius:22px;padding:24px}
+.kacheln h3{margin-top:18px;font-size:20px;line-height:1.25;text-wrap:balance}
+.wer{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.35;color:var(--mute)}
+.wer img{width:52px;height:52px;flex:none;border-radius:50%}
+.wer b{display:block;font-size:17px;color:var(--ink)}
+.kacheln blockquote{margin:8px 0 0;font-size:16px;line-height:1.5}
+.kacheln .wie{margin-top:12px;font-size:13px;line-height:1.4;color:var(--mute)}
+.viele .kacheln{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 520px))}
+.viele .kacheln::-webkit-scrollbar{display:none}
+.viele .kacheln li{flex:0 0 min(330px,82vw)}
+.halt{display:block;margin:20px auto 0;font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--main);background:#0000;color:var(--ink);cursor:pointer}

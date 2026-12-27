@@ -92,3 +92,19 @@
   addEventListener('resize', upd);
   upd();
 }
+
+// Rückmeldungen: ab 2 Kacheln wischbar, ab 4 laufen sie langsam nach links durch
+(()=>{const u=document.getElementById("kacheln");if(!u)return;const n=u.children.length;
+if(n<2)return;u.closest("section").classList.add("viele");u.tabIndex=0;
+if(n<4||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const kopien=[...u.children].map(k=>{const c=k.cloneNode(true);c.setAttribute("aria-hidden","true");u.append(c);return c});
+let x=0,zuletzt=0,aus=false,ruhe=0,maus=false;
+const b=document.createElement("button");b.type="button";b.className="halt";b.textContent="Anhalten";
+b.onclick=()=>{aus=!aus;b.textContent=aus?"Weiterlaufen":"Anhalten"};u.after(b);
+const pause=()=>{ruhe=performance.now()+3000};
+["pointerdown","touchstart","touchmove","wheel","keydown"].forEach(e=>u.addEventListener(e,pause,{passive:true}));
+u.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")maus=true});u.addEventListener("pointerleave",()=>{maus=false});
+const lauf=t=>{const dt=Math.min(t-zuletzt,50);zuletzt=t;const weg=kopien[0].offsetLeft-u.children[0].offsetLeft;
+if(aus||maus||t<ruhe||u.contains(document.activeElement)&&document.activeElement.matches(":focus-visible"))x=u.scrollLeft;
+else{x+=dt*.028;if(x>=weg)x-=weg;u.scrollLeft=x}
+requestAnimationFrame(lauf)};requestAnimationFrame(lauf)})();
