@@ -1,0 +1,42 @@
+/* Pop-up „Gratis-Notfallkarte“ (notfallkarte.js). Farben und Schrift aus /ratgeber/assets/clean.css */
+#nk{width:min(94vw,820px);max-width:none;max-height:min(94dvh,720px);border-radius:18px;background:var(--page);color:var(--ink);overscroll-behavior:contain}
+#nk::backdrop{background:#12281eb3}
+#nk[open]{animation:nk-rein .28s ease-out}
+@keyframes nk-rein{from{transform:translateY(40px);opacity:0}}
+#nk [hidden]{display:none!important}
+.nk-in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.nk-bild{position:relative;background:var(--gelb);overflow:hidden;min-height:470px}
+.nk-bild img{position:absolute;left:50%;top:50%;width:72%;transform:translate(-50%,-50%) rotate(-4deg);border-radius:4px;box-shadow:0 1px 2px #2a1c1040,0 18px 36px -14px #2a1c1080}
+.nk-txt{padding:40px 34px 30px}
+.nk-txt h2{font-size:31px;outline:0}
+.nk-txt>p{margin-top:10px;color:var(--mute)}
+.nk-x{position:absolute;z-index:2;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 5px #0003}
+.nk-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#nk form{margin-top:18px}
+#nk form label.nk-f{display:block;margin:0 0 5px;font-weight:700;font-size:16px}
+#nk input[type=text],#nk input[type=email]{display:block;width:100%;min-height:50px;margin-bottom:12px;padding:10px 14px;border:1.5px solid #7f9285;border-radius:10px;background:#fff;color:var(--ink);font:17px/1.4 Figtree,system-ui,sans-serif}
+.nk-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mute);cursor:pointer}
+.nk-ok input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--main)}
+#nk .btn{width:100%;margin-top:16px;min-height:54px;padding:0 12px;border:0;font-family:inherit;font-size:18px;cursor:pointer}
+#nk .btn:disabled{opacity:.7;cursor:default}
+.nk-fehler{margin-top:10px;font-size:15px;font-weight:600;color:#a3221f}
+.nk-fest{background:var(--gelb);padding-block:36px}
+.nk-fest .w{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.nk-fest h2{font-size:26px}
+.nk-fest p{margin-top:6px}
+.nk-auf{min-height:52px;padding:0 24px;border:1.5px solid var(--main);border-radius:10px;background:#0000;color:var(--ink);font:700 17px Figtree,system-ui,sans-serif;cursor:pointer}
+.nk-auf:hover{background:#ffffff80}
+@media(max-width:820px){
+#nk{width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh}
+.nk-in{display:block}
+.nk-bild{min-height:0;height:112px}
+.nk-bild img{width:210px;top:26px;transform:translateX(-50%) rotate(-3deg)}
+.nk-bild:after{content:"";position:absolute;inset:auto 0 -1px;height:16px;background:radial-gradient(circle at 16px 16px,var(--page) 15.5px,#0000 16px) 50% 0/32px 16px repeat-x}
+.nk-txt{padding:12px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.nk-txt h2{font-size:26px}
+.nk-txt>p{margin-top:6px;font-size:16px;line-height:1.4}
+#nk form{margin-top:12px}
+.nk-auf{width:100%}
+}
+@media(max-width:820px) and (max-height:620px){.nk-bild{display:none}.nk-txt{padding-top:26px}.nk-txt h2{padding-right:44px}}
+@media(prefers-reduced-motion:reduce){#nk[open]{animation:none}}
