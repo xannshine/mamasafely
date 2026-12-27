@@ -13,10 +13,10 @@
      'Erster Anfall, der sich gebessert hat. Anfälle kommen wieder. Die Beschwerden belasten dein Kind stark oder werden nicht besser.',
      'Deutliche Atemnot. Die Haut zwischen den Rippen zieht sich beim Einatmen ein. Keine Besserung trotz Beruhigung und frischer Luft. Dein Kind wirkt apathisch, blass oder bläulich.'],
     ['Dein Kind trinkt, ist zwischendurch munter und das Fieber lässt sich senken.',
-     'Dein Kind ist unter 1 Jahr. Trinkt zu wenig, wirkt schlapp, trockener Mund. Fieber über 3 Tage oder über 40 °C. Schmerzen trotz Schmerzmittel. Nach 10 Tagen nicht besser.',
+     'Dein Kind ist unter 1 Jahr. Trinkt zu wenig, wirkt schlapp, trockener Mund. Fieber über 3 Tage (bei Kindern unter 2 Jahren schon über 1 Tag) oder über 40 °C. Schmerzen trotz Schmerzmittel. Nach 10 Tagen nicht besser.',
      'Atemnot. Steifer Nacken. Plötzlich starke Kopfschmerzen. Krampfanfall. Lähmungen. Kaum ansprechbar.'],
     ['Dein Kind trinkt, spielt zwischendurch und wird nach ein paar Tagen langsam fitter.',
-     'Fieber über 3 Tage (Babys früher). Teilnahmslos. Eitrige Beläge auf den Mandeln. Starke Ohrenschmerzen. Husten länger als 14 Tage. Schmerzen im Gesicht beim Husten.',
+     'Fieber über 3 Tage, bei Kindern unter 2 Jahren schon über 1 Tag, bei Babys unter 3 Monaten sofort ab 38 °C. Teilnahmslos. Eitrige Beläge auf den Mandeln. Starke Ohrenschmerzen. Husten länger als 14 Tage. Schmerzen im Gesicht beim Husten.',
      'Atemnot. Steifer Nacken. Plötzliche Sehstörungen. Kann Arme oder Beine nicht mehr bewegen. Kaum ansprechbar.']
   ];
   const tabs = [0, 1, 2].map(i => $('t' + i));
@@ -41,6 +41,47 @@
   }));
   $('lbx').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  // Ratgeber zum Ausprobieren: läuft einmal von selbst, sobald er zu sehen ist. Antippen übernimmt.
+  const schirm = $('schirm');
+  const blatt = n => schirm.querySelector(`[data-blatt="${n}"]`);
+  const finger = document.createElement('span');
+  finger.className = 'finger';
+  const HINT = { 2: 'Tippe auf Pseudokrupp', 20: 'Tippe auf „Direkt zur Ampel“', 26: 'Tippe auf „Direkt zur Ampel“', 21: 'Zurück mit „Zur Übersicht“', 27: 'Zurück mit „Zur Übersicht“' };
+  const zeige = n => {
+    schirm.querySelectorAll('.blatt').forEach(b => { b.hidden = b !== blatt(n); });
+    schirm.scrollTop = n === 2 ? blatt(2).offsetHeight * .345 : 0;
+    $('probier').textContent = HINT[n];
+    finger.classList.remove('tipp');
+    const ziel = blatt(n).querySelector('[data-zu]');
+    finger.style.top = parseFloat(ziel.style.top) + parseFloat(ziel.style.height) / 2 + '%';
+    finger.style.left = n === 2 ? '60%' : n % 2 ? '79%' : '84%';
+    finger.style.marginTop = n === 2 ? '' : '6px';
+    blatt(n).append(finger);
+    const schritt = n === 2 ? 0 : n % 2 ? 2 : 1;
+    [...$('schritte').children].forEach((li, i) => li.classList.toggle('an', i === schritt));
+  };
+  let selbst = true, uhr = [];
+  const stopp = () => { selbst = false; uhr.forEach(clearTimeout); finger.classList.remove('tipp'); };
+  schirm.addEventListener('pointerdown', stopp);
+  schirm.addEventListener('click', e => {
+    const b = e.target.closest('[data-zu]');
+    stopp();
+    if (b) zeige(+b.dataset.zu);
+    else if (!blatt(2).hidden) $('probier').textContent = 'Hier offen: Pseudokrupp, Hand-Mund-Fuß';
+  });
+  const tipp = (zu, ms) => uhr.push(setTimeout(() => {
+    finger.classList.add('tipp');
+    uhr.push(setTimeout(() => zeige(zu), 1000));
+  }, ms));
+  zeige(2);
+  addEventListener('load', () => { if (!blatt(2).hidden) zeige(2); });
+  new IntersectionObserver((e, io) => {
+    if (!e[0].isIntersecting) return;
+    io.disconnect();
+    if (!selbst || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    tipp(20, 1200); tipp(21, 5000); tipp(2, 9500);
+  }, { threshold: .6 }).observe(schirm);
 
   // Kaufleiste am Handy: sichtbar nach dem ersten Button, weg im Kaufbereich
   const upd = () => {
