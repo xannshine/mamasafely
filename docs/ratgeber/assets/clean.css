@@ -241,3 +241,4 @@ dialog{width:min(94vw,520px)}
 .viele .kacheln::-webkit-scrollbar{display:none}
 .viele .kacheln li{flex:0 0 min(330px,82vw)}
 .halt{display:block;margin:20px auto 0;font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--main);background:#0000;color:var(--ink);cursor:pointer}
+@media(max-width:359px){.btn{padding-inline:12px}}
