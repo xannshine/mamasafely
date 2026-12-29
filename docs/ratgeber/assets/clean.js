@@ -83,6 +83,26 @@
     tipp(20, 1200); tipp(21, 5000); tipp(2, 9500);
   }, { threshold: .6 }).observe(schirm);
 
+  // „Ratgeber ansehen“: zum Kaufkasten, dessen Unterkante genau auf der Unterkante des Bildschirms liegt.
+  // Nach dem Scrollen einmal nachmessen, weil Safari dabei seine Leiste ein- oder ausblenden kann.
+  $('herobtn').addEventListener('click', e => {
+    e.preventDefault();
+    const rest = () => Math.round($('kaufen').getBoundingClientRect().bottom - innerHeight);
+    const weich = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
+    let frei = true, alt = null, ruhig = 0;
+    const stopp = () => { frei = false; };
+    ['touchstart', 'wheel', 'keydown'].forEach(n => addEventListener(n, stopp, { passive: true, once: true }));
+    scrollBy({ top: rest(), behavior: weich });
+    const uhr = setInterval(() => {
+      if (!frei) return clearInterval(uhr);
+      ruhig = scrollY === alt ? ruhig + 1 : 0;
+      alt = scrollY;
+      if (ruhig < 3) return;
+      clearInterval(uhr);
+      if (Math.abs(rest()) > 1) scrollBy({ top: rest(), behavior: weich });
+    }, 100);
+  });
+
   // Kaufleiste am Handy: sichtbar nach dem ersten Button, weg im Kaufbereich
   const upd = () => {
     const k = $('kaufen').getBoundingClientRect();
