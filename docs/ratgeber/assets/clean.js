@@ -87,7 +87,18 @@
   // Nach dem Scrollen einmal nachmessen, weil Safari dabei seine Leiste ein- oder ausblenden kann.
   $('herobtn').addEventListener('click', e => {
     e.preventDefault();
-    const rest = () => Math.round($('kaufen').getBoundingClientRect().bottom - innerHeight);
+    // Safari ab iOS 26: Die Seite ist auch unter der schwebenden Leiste zu sehen, innerHeight endet aber darüber.
+    // 29 = Statusleiste (62) minus 33, ausgemessen an Tinos iPhone (402 x 874). Browser in Instagram/TikTok haben kein „Version/“.
+    const safari = /iPhone.*Version\/(\d+).*Safari/.exec(navigator.userAgent);
+    const rand = () => safari && +safari[1] >= 26 && innerHeight > innerWidth ? Math.max(innerHeight, screen.height - 29) : innerHeight;
+    const rest = () => {
+      const k = $('kaufen').getBoundingClientRect();
+      if (innerWidth <= 820) return Math.round(k.bottom - rand());
+      // Am Computer: Kasten samt Bogenkante mittig. In niedrigen Fenstern zählt, dass Kaufknopf und Zahlarten zu sehen sind.
+      const oben = $('kaufen').previousElementSibling.getBoundingClientRect().top;
+      const text = $('kaufen').firstElementChild.getBoundingClientRect();
+      return Math.round(text.height + 48 <= innerHeight ? (oben + k.bottom - innerHeight) / 2 : text.bottom + 24 - innerHeight);
+    };
     const weich = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
     let frei = true, alt = null, ruhig = 0;
     const stopp = () => { frei = false; };
