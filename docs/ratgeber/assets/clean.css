@@ -224,6 +224,7 @@ main{position:relative}
 dialog{width:min(94vw,520px)}
 /* Rückmeldungen */
 .stimmen{background:#cdebd8;padding-block:clamp(44px,6vw,76px)}
+.stimmen+.bogen{background-color:#cdebd8}
 .stimmen h2{font-size:clamp(26px,3vw,36px);text-align:center}
 .kacheln{list-style:none;padding:0;margin-top:26px;display:flex;justify-content:center;gap:16px}
 .kacheln li{flex:0 1 540px;background:#fff;border-radius:22px;padding:24px}
@@ -240,3 +241,4 @@ dialog{width:min(94vw,520px)}
 .viele .kacheln::-webkit-scrollbar{display:none}
 .viele .kacheln li{flex:0 0 min(330px,82vw)}
 .halt{display:block;margin:20px auto 0;font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--main);background:#0000;color:var(--ink);cursor:pointer}
+@media(max-width:359px){.btn{padding-inline:12px}}
