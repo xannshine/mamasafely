@@ -3,6 +3,7 @@
 (function () {
   var ADRESSE = "https://zahl.mamasafely.workers.dev/z";
   if (!/^(www\.)?mamasafely\.de$/.test(location.hostname)) return;
+  if (window.MS_EIGEN) return; // eigenes Gerät, siehe consent.js
   var kampagne = (new URLSearchParams(location.search).get("utm_campaign") || "").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 40);
   var seite = location.pathname.replace(/index\.html$/, ""), schon = {};
   function zaehle(was) {

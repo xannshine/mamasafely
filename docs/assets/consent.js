@@ -17,7 +17,18 @@
     } catch (x) {}
     return null;
   }
-  function set(s, m) { try { localStorage.setItem(KEY, JSON.stringify({ s: s, m: m, v: V })); } catch (x) {} }
+  function merke(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (x) { return false; } }
+  function set(s, m) { var o = { s: s, m: m, v: V }; if ((get() || {}).e) o.e = 1; merke(o); }
+
+  // Eigene Geräte vom Besucherzähler ausnehmen: ?eigenes-geraet=ja (wieder zählen: =nein). Steht mit in der Cookie-Auswahl,
+  // die ohnehin gelesen wird, damit der Zähler bei Besuchern nichts zusätzlich im Browser liest.
+  var eigen = (/[?&]eigenes-geraet=(ja|nein)/.exec(location.search) || [])[1];
+  if (eigen) {
+    var o = get() || {};
+    if (eigen === "ja") o.e = 1; else delete o.e;
+    eigen = !merke(o) ? "Das hat hier nicht geklappt. Bist du im privaten Modus?" : eigen === "ja" ? "✓ Dieser Browser wird nicht mehr mitgezählt." : "Dieser Browser wird wieder mitgezählt.";
+  }
+  window.MS_EIGEN = !!(get() || {}).e;
 
   function loadClarity() {
     if (!CLARITY_ID || window.clarity) return;
@@ -100,6 +111,11 @@
   }
   function init() {
     var c = get();
+    if (eigen) {
+      var h = document.createElement("p"); h.setAttribute("role", "status"); h.textContent = eigen;
+      h.style.cssText = "position:fixed;inset:auto 16px 90px;z-index:70;margin:0 auto;max-width:420px;padding:18px;border-radius:12px;background:#f7f0a9;color:#1b3f30;font-weight:700;text-align:center;box-shadow:0 8px 30px #0007";
+      document.body.appendChild(h);
+    }
     settingsLink();
     apply(c);
     var needM = !c || c.m === null || c.m === undefined || (c.v || 1) < V;
