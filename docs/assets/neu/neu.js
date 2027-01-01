@@ -23,6 +23,25 @@
   $('zu').addEventListener('click', () => gross.close());
   gross.addEventListener('click', e => { if (e.target === gross) gross.close(); });
 
+  // Warteliste Schlafratgeber: schickt an Brevo, danach kommt die Bestätigungsmail
+  const f = $('bescheid');
+  if (f) {
+    const btn = f.querySelector('button'), fehler = f.querySelector('.fehler');
+    f.addEventListener('submit', e => {
+      e.preventDefault(); btn.disabled = true; btn.textContent = 'Einen Moment …'; fehler.hidden = true;
+      fetch(f.action + '?isAjax=1', { method: 'POST', body: new FormData(f), mode: 'no-cors' }).then(() => {
+        f.hidden = true; const d = $('fast'); d.hidden = false; d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center' });
+        if (window.fbq) fbq('track', 'Lead', { content_name: 'Schlafratgeber Warteliste' });
+        if (window.ttq) ttq.track('SubmitForm', { content_name: 'Schlafratgeber Warteliste' });
+        if (window.clarity) clarity('event', 'schlaf_warteliste');
+      }).catch(() => {
+        btn.disabled = false; btn.textContent = 'Sag mir Bescheid'; fehler.hidden = false;
+        fehler.textContent = 'Das hat nicht geklappt. Prüf kurz deine Internetverbindung und versuch es nochmal.';
+      });
+    });
+    if (new URLSearchParams(location.search).has('angemeldet')) { $('geschafft').hidden = false; f.hidden = true; }
+  }
+
   // Suche: läuft nur im Browser, nichts wird verschickt
   const el = (t, k, x) => { const e = document.createElement(t); if (k) e.className = k; if (x) e.textContent = x; return e; };
   const fund = $('fund'), feld = $('such'), KRANK = '/ratgeber/';
@@ -64,7 +83,7 @@
   fund.addEventListener('click', e => { if (e.target.closest('a')) { suchauf(false); feld.blur(); setTimeout(tipp, 0); } });
 
   // Kaufknopf bleibt am Handy unten sichtbar, sobald der Kaufkasten vorbei ist
-  const fest = $('fest'), k = document.querySelector('.kasten .btn');
+  const fest = $('fest'), k = document.querySelector('.kasten a.btn');
   const kauf = () => {
     fest.hidden = k.getBoundingClientRect().bottom > 100;
     if (!fest.hidden && !fest.firstChild) fest.append(el('b', '', k.closest('.ktxt').querySelector('.preis').firstChild.textContent), k.cloneNode(true));

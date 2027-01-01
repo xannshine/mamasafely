@@ -296,3 +296,11 @@ body:has(#ms-wahl) #fest{display:none!important}
 @media(max-width:820px) and (max-height:600px){.hero .lead{display:none}}
 .bald .marke{display:inline-block;background:var(--gelb);color:var(--ink);font-size:16px;font-weight:700;border-radius:8px;padding:5px 12px}
 @media(min-width:821px){.buch .fakt,.buch .blick,.buch .seiten{display:none}}
+/* Warteliste Schlafratgeber */
+.buch .tipps{display:flex;min-height:44px;align-items:center;justify-content:center;margin-top:4px;font-weight:700;color:inherit}
+#bescheid,.dabei{grid-column:1/-1;background:#fffbf1;border:1px solid #e4dcc6;color:var(--ink);border-radius:16px;padding:20px;margin-top:20px;scroll-margin-top:84px}#bescheid[hidden],.dabei[hidden]{display:none}
+#bescheid h3,.dabei h3{font-size:20px;line-height:1.25;margin:0 0 12px;color:var(--ink)}#bescheid .f{display:block;font-weight:700;margin-bottom:6px}
+#bescheid input[type=email]{width:100%;box-sizing:border-box;height:52px;padding:0 14px;border:1.5px solid #8fa79b;border-radius:10px;background:#fff;color:var(--ink);font:400 17px Figtree,system-ui,sans-serif}
+#bescheid .ja{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;line-height:1.45}#bescheid .ja input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--gruen)}#bescheid .ja a{text-decoration:underline;color:inherit}
+#bescheid .btn{width:100%;border:0;cursor:pointer}#bescheid .fehler{color:#a3201c;font-size:15px;margin:0 0 10px}.dabei:focus{outline:0}.dabei p{margin:0 0 10px;font-size:16px;color:var(--ink)}.dabei p:last-child{margin:0}
+.geschafft{background:var(--mint);color:var(--ink);padding:14px 0;font-size:16px;line-height:1.45}
