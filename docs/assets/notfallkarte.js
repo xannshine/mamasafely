@@ -31,7 +31,8 @@
       '<p class="nk-fehler" role="alert" hidden></p>' +
       '<button class="btn" type="submit">' + KNOPF + '</button></form></div>' +
       '<div class="nk-txt nk-danke" hidden><h2 tabindex="-1">Fast geschafft</h2>' +
-      '<p>Schau in dein Postfach und bestätige kurz deine E-Mail-Adresse. Danach kommt die Notfallkarte sofort. Keine Mail da? Schau auch im Spam-Ordner.</p>' +
+      '<p>Schau in dein Postfach und bestätige kurz deine E-Mail-Adresse. Danach bekommst du die Notfallkarte sofort.</p>' +
+      '<p><b>Keine Mail da? Schau im Spam-Ordner.</b> Gerade bei web.de und GMX kann sie dort landen. Markiere sie dann als „Kein Spam“.</p>' +
       '<button type="button" class="btn" data-zu>Alles klar</button></div>' +
       '<button type="button" class="nk-x" aria-label="Schließen" data-zu><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button>' +
       '</div>';
