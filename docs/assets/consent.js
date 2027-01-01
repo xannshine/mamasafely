@@ -39,7 +39,7 @@
     window.fbq("track", "PageView");
     if (isStart()) window.fbq("track", "ViewContent", { content_name: "Kind krank? Was jetzt hilft", value: PRICE, currency: "EUR" });
   }
-  function isStart() { return /^\/?$|index\.html$|^\/ratgeber\/?$/.test(location.pathname); }
+  function isStart() { return /^\/ratgeber\/(index\.html)?$/.test(location.pathname); } // Verkaufsseite, nicht mehr die Startseite
   var ITEM = { content_id: "795295", content_type: "product", content_name: "Kind krank? Was jetzt hilft" };
   function loadTikTok() {
     if (!TIKTOK_PIXEL_ID || window.ttq) return;
